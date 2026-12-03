@@ -1,214 +1,367 @@
-<center>
-<img     src="https://cdn.modrinth.com/data/cached_images/d66d2a90b55e0718094cb76a914bb58b06695e67.png"  alt="Image Description" width="WIDTH">
-</center>
+<p align="center">
+  <img src="https://cdn.modrinth.com/data/cached_images/d66d2a90b55e0718094cb76a914bb58b06695e67.png" alt="UltimateTeams" width="900">
+</p>
 
-<br>&nbsp;<br>
+<p align="center">
+  A lightweight, configurable teams plugin for modern Minecraft servers — with shared storage, team relations, economy features, and cross-server synchronization.
+</p>
 
-UltimateTeams is a light-weight teams plugin for Minecraft servers running Spigot and most of its forks, with cross-server support, developed with optimization in mind!
+<p align="center">
+  <a href="https://github.com/LeoGoettlinger/UltimateTeams-2/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/LeoGoettlinger/UltimateTeams-2/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://modrinth.com/plugin/ultimate-teams"><img alt="Modrinth" src="https://img.shields.io/badge/Download-Modrinth-00AF5C?logo=modrinth&logoColor=white"></a>
+  <a href="https://bstats.org/plugin/bukkit/UltimateTeams/18842"><img alt="bStats" src="https://img.shields.io/badge/Stats-bStats-2E8B57"></a>
+  <a href="https://discord.gg/qASBT4YcZE"><img alt="Discord" src="https://img.shields.io/badge/Support-Discord-5865F2?logo=discord&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-blue"></a>
+</p>
 
-> **Compatibility:** The current build supports Paper, Folia, and compatible forks on Minecraft 26.1 through 26.3. Minecraft 26.x servers require Java 25.
+<p align="center">
+  <a href="https://modrinth.com/plugin/ultimate-teams">Download</a> ·
+  <a href="https://ultimateteams.gitbook.io/ultimateteams-docs">Documentation</a> ·
+  <a href="https://modrinth.com/plugin/ultimate-teams/gallery">Gallery</a> ·
+  <a href="https://discord.gg/qASBT4YcZE">Support</a> ·
+  <a href="https://github.com/LeoGoettlinger/UltimateTeams-2/issues">Issues</a>
+</p>
 
-UltimateTeams does offer the ability to disable friendly fire within your team and allies!
+---
 
-[bStats (800+ servers, 2000+ players)](https://bstats.org/plugin/bukkit/UltimateTeams/18842)
-<br>&nbsp;<br>
+## Contents
 
+- [Overview](#overview)
+- [Compatibility](#compatibility)
+- [Installation](#installation)
+- [Optional integrations](#optional-integrations)
+- [Cross-server setup](#cross-server-setup)
+- [Commands](#commands)
+- [Permissions](#permissions)
+- [PlaceholderAPI](#placeholderapi)
+- [Building from source](#building-from-source)
+- [Support and contributing](#support-and-contributing)
+- [Credits and license](#credits-and-license)
 
-# In need of a Reports Plugin?
+## Overview
 
-Check my other plugin, UltimateReports
-https://modrinth.com/plugin/ultimate-reports
-<br>&nbsp;<br>
+UltimateTeams gives players a complete team system without sacrificing server performance. Players can create and manage teams, invite members, configure roles, establish allies or enemies, share ender chests, use team homes and warps, maintain a team bank, and chat privately.
 
-## [Check the Images Gallery!](https://modrinth.com/plugin/ultimate-teams/gallery)
+The plugin supports standalone servers as well as synchronized multi-server networks. Database work is performed asynchronously, and Folia is supported natively.
 
+### Highlights
 
+- **Team management** — creation, renaming, invitations, managers, ownership transfer, MOTDs, prefixes, and configurable team limits.
+- **Relations and combat** — allies, enemies, and per-team friendly-fire controls.
+- **Shared storage** — one or more configurable team ender chests with live viewer synchronization, backups, and rollback tools.
+- **Homes and warps** — team homes and multiple named warps, with optional HuskHomes integration.
+- **Economy** — creation costs, join fees, deposits, withdrawals, and shared team balances through Vault.
+- **Communication** — dedicated team chat, ally chat, and staff chat spy.
+- **Graphical interface** — configurable management GUIs and a paginated team browser.
+- **Cross-server operation** — real-time synchronization through a relational database and Plugin Messaging or Redis.
+- **Permissions and placeholders** — granular permission nodes, PlaceholderAPI expansion, and optional LuckPerms contexts.
+- **Bedrock support** — automatic Floodgate integration when enabled.
 
-<img     src="https://cdn.modrinth.com/data/cached_images/be59361ea48c350f68566f613ed176c19c266504.png"  alt="Image Description" width="WIDTH">
-<br>&nbsp;<br>
+<p align="center">
+  <img src="https://cdn.modrinth.com/data/cached_images/be59361ea48c350f68566f613ed176c19c266504.png" alt="UltimateTeams in-game interface" width="900">
+</p>
 
-UltimateTeams does support H2 (preferred over SQLite), SQLite, MySQL, MariaDB (preferred over MySQL) and PostgreSQL, check the config for further information.
-### All database operations are executed asynchronously, to prevent any form of lag
-<br>&nbsp;<br>
+## Compatibility
 
-<img     src="https://cdn.modrinth.com/data/cached_images/163f5d441b2112c81ce92f2c288cec7bf049a8ac.png"  alt="Image Description" width="WIDTH">
-<br>&nbsp;<br>
+| Component | Supported |
+| --- | --- |
+| Minecraft | **26.1–26.3** |
+| Server software | **Paper**, **Folia**, and compatible forks |
+| Java | **Java 25** |
+| Databases | H2, SQLite, MySQL, MariaDB, PostgreSQL |
+| Cross-server brokers | Redis, Plugin Messaging |
 
-⭐ **Works Cross-Server**\
-The plugin will synchronize all data real-time between proxied servers using MySQL and a message broker (check the config).
+> [!IMPORTANT]
+> Spigot is not supported by current UltimateTeams releases. Use Paper, Folia, or a compatible fork. Minecraft 26.x requires Java 25.
 
-⭐ **Optimization**\
-The whole plugin is developed with optimization in mind, and it has been tested with more than 100 active players.
+The plugin keeps `api-version: 26.1` so one build can run across the supported 26.x range, while it is compiled and checked against the current Paper 26.3 API.
 
-⭐ **Team Enderchests**\
-Teams can have one or more shared enderchests with configurable slots. Admin can manage (add, remove, see, modify etc) them, and they are updated real-time between viewers to avoid dupe glitches.
+## Installation
 
-⭐ **Home & Warps**\
-Each team can have a home and one ore more warps (check the config). Teleportation can also be handled by HuskHomes. Max warps/members can also be dynamically modified with a permission
+1. Install **Java 25** and a supported Paper/Folia 26.x server.
+2. Download the latest UltimateTeams JAR from [Modrinth](https://modrinth.com/plugin/ultimate-teams) or a successful [GitHub Actions build](https://github.com/LeoGoettlinger/UltimateTeams-2/actions/workflows/build.yml).
+3. Place the JAR in the server's `plugins/` directory.
+4. Start the server once to generate the configuration files.
+5. Stop the server, review the generated files in `plugins/UltimateTeams/`, and configure the database and optional integrations.
+6. Start the server and run `/teamadmin about` to verify the installation.
 
-⭐ **GUI**\
-Teams can be managed in a GUI. Team list can also be accessed in a paginated GUI.
+Generated configuration files:
 
-⭐ **Economy**\
-Economy can be enabled to support features like team creation cost, team join fee, team bank...
+- `config.yml` — general settings, database, networking, economy, teams, and integrations
+- `messages.yml` — all player-facing messages
+- `teamgui.yml` — GUI layouts, materials, names, and lore
 
-⭐ **Team & Allies chat**\
-Players of each team and all its allies can talk in their dedicated channels
+> [!TIP]
+> H2 is recommended over SQLite for local storage. MariaDB is recommended over MySQL for remote storage. Always back up the plugin data and database before an update or migration.
 
-⭐ **Allies and Enemies**\
-Other teams can be marked as allies or enemies
+For upgrades from legacy versions, follow the [migration documentation](https://ultimateteams.gitbook.io/ultimateteams-docs/setup/legacy-migration).
 
-⭐ **PlaceholderAPI**\
-Some placeholders are already available without requiring to download an external jar
+## Optional integrations
 
-⭐ **Admin commands**\
-Staff members can force players to join a team or disband another
+UltimateTeams detects supported plugins automatically. Install only the integrations your server needs.
 
-⭐ **LuckPerms contexts**\
-The plugin provides context for LuckPerms such as "is-in-team"/"is-team-owner"
+| Integration | Purpose |
+| --- | --- |
+| [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | Exposes team and player placeholders |
+| Vault | Enables team economy features through the server's economy provider |
+| LuckPerms | Provides optional team-related contexts |
+| [HuskHomes](https://modrinth.com/plugin/huskhomes) | Handles team teleportation, including network-aware teleportation |
+| Floodgate | Recognizes and manages Bedrock players |
 
-⭐ **HuskHomes support**\
-The plugin will use its own teleportation handler (even between servers if cross-server is enabled), but it supports [HuskHomes](https://modrinth.com/plugin/huskhomes) for a more seamlessly integration
+## Cross-server setup
 
-⭐ **Bedrock Support** \
-With floodgate correctly installed, bedrock players are automatically managed
+Cross-server mode synchronizes team data between multiple backend servers.
 
+Requirements:
 
-<br>&nbsp;<br>
-<center>
-<img     src="https://cdn.modrinth.com/data/cached_images/257f92ada5da2edf5e0513324f56f5190dff15d0.png"  alt="Image Description" width="400">
-</center>
-<br>&nbsp;<br>
+1. Use **MySQL, MariaDB, or PostgreSQL** on every server.
+2. Point every server at the same database and use matching table settings.
+3. Enable cross-server mode in `config.yml`.
+4. Select a message broker:
+   - **Redis** — recommended for reliable, scalable synchronization.
+   - **Plugin Messaging** — suitable for proxy networks; configure the proxy's Bukkit messaging channel correctly.
+5. Keep relevant gameplay settings consistent across all backend servers.
 
-## /team command
-Aliases: `/team`
+See the [full documentation](https://ultimateteams.gitbook.io/ultimateteams-docs) before enabling a production network.
 
-The `/team` command is the main command of the plugin, with `/team` you can do the following:
-* `/team create <name>` - Creates A new team if not already in one
-* `/team disband` - If you are the team owner, this will destroy your team
-* `/team leave` - If you are in a team, this will remove you from it
-* `/team invite <player>` - Will invite a player to your team if they are not already in one
-* `/team join` - Will add you to a team that you have been invited too.
-* `/team kick <player>` - Will kick a player from your team
-* `/team info` - Will display information about your current team
-* `/team list` - Will list all teams in the server
-* `/team prefix <prefix>` - Will change the prefix for your team in chat
-* `/team ally [add|remove] <team-name>` - Will either add or remove an allied team to yours
-* `/team enemy [add|remove] <team-name>` - Will either add or remove an enemy team to yours
-* `/team pvp` - Will toggle the friendly fire status for your team
-* `/team [sethome|home]` - Will set a team home location or teleport you or you team members to this location.
-* `/team [promote|demote] <player>` - Will promote/demote a team member to/from team manager.
-* `/team permission [add|remove] <permission>` - Will add/remove a permission to make team managers use specific team commands.
-* `/team deposit <amount>` - deposit money into the team bank
-* `/team withdraw <amount>` - withdraw money from the team bank
-* `/team fee [set/disable] [amount]` - see, disable, or set the team join fee
-* `/invites <enable/disable>` - enable/disable invites from teams
+## Commands
 
+The main command is `/team` by default and can be changed in `config.yml` (a restart is required after changing it).
 
-## /teamadmin command
-Aliases: `/ta`
+### Player commands
 
-The `/teamadmin` command is purely for server admins only.
+| Command | Description |
+| --- | --- |
+| `/team` or `/team gui` | Open the team interface |
+| `/team help` | Show command help |
+| `/team create <name>` | Create a team |
+| `/team rename <new-name>` | Rename the current team |
+| `/team disband` | Begin team disbanding |
+| `/team invite <player>` | Invite a player |
+| `/team invite accept` | Accept a pending invitation |
+| `/team invite deny` | Deny a pending invitation |
+| `/team leave` | Leave the current team |
+| `/team kick <player>` | Remove a member |
+| `/team promote <player>` | Promote a member to manager |
+| `/team demote <player>` | Demote a manager |
+| `/team transfer <player>` | Transfer team ownership |
+| `/team info` | Display team information |
+| `/team list` | Browse all teams |
+| `/team prefix <prefix>` | Change the team chat prefix |
+| `/team motd set <message>` | Set the team MOTD |
+| `/team motd disable` | Disable the team MOTD |
+| `/team pvp <true\|false>` | Configure friendly fire |
+| `/team ally add <team>` | Add an allied team |
+| `/team ally remove <team>` | Remove an allied team |
+| `/team enemy add <team>` | Mark a team as an enemy |
+| `/team enemy remove <team>` | Remove an enemy relation |
+| `/team permissions add <permission>` | Give managers a team capability |
+| `/team permissions remove <permission>` | Remove a manager capability |
 
-4 arguments are implemented which are:
-* `/teamadmin reload` - This reloads the plugins `config.yml` & the `messages.yml` files from disk.
-* `/teamadmin disband <team-name>` - This allows admins to delete any unauthorised teams.
-* `/teamadmin about` - This give you an overview of the plugin's core information.
+### Homes, warps, storage, and economy
 
-## /tc command
-Aliases: /teamchat, /tchat, /tc
+| Command | Description |
+| --- | --- |
+| `/team sethome` | Set the team home |
+| `/team home` | Teleport to the team home |
+| `/team delhome` | Delete the team home |
+| `/team setwarp <name>` | Create a team warp |
+| `/team warp <name>` | Teleport to a team warp |
+| `/team delwarp <name>` | Delete a team warp |
+| `/team echest [number]` | Open a shared team ender chest |
+| `/team deposit <amount>` | Deposit into the team bank |
+| `/team withdraw <amount>` | Withdraw from the team bank |
+| `/team fee` | View the current join fee |
+| `/team fee set <amount>` | Set the join fee |
+| `/team fee disable` | Disable the join fee |
+| `/invites enable` | Accept team invitations |
+| `/invites disable` | Block team invitations |
 
-The `/tc` command is for the sole purpose of utilising the per team chat. The following syntax is accepted:
+### Chat commands
 
-`/tc <message>` - This will send a message to only the members of YOUR team or the team you are in.
+| Command | Aliases | Description |
+| --- | --- | --- |
+| `/tc <message>` | `/teamchat`, `/tchat` | Send a team-only message |
+| `/ac <message>` | `/allychat`, `/achat` | Send a message to the team and its allies |
+| `/chatspy` | `/teamchatspy`, `/tchatspy` | Toggle staff chat monitoring |
 
-<br>&nbsp;<br>
-<center>
-<img     src="https://cdn.modrinth.com/data/cached_images/c3423f516516d259b157221d9852c28b84888063.png"  alt="Image Description" width="400">
-</center>
-<br>&nbsp;<br>
+### Administrative commands
 
+The administrative command is `/teamadmin`, with `/ta` as an alias.
 
-Player permissions
-* `ultimateteams.player`
-* `ultimateteams.team.gui`
-* `ultimateteams.team.create`
-* `ultimateteams.team.rename`
-* `ultimateteams.team.warp`
-* `ultimateteams.team.setwarp`
-* `ultimateteams.team.delwarp`
-* `ultimateteams.team.disband`
-* `ultimateteams.team.invite.send`
-* `ultimateteams.team.invite.accept`
-* `ultimateteams.team.invite.deny`
-* `ultimateteams.team.sethome`
-* `ultimateteams.team.delhome`
-* `ultimateteams.team.home`
-* `ultimateteams.team.pvp`
-* `ultimateteams.team.enemy.add`
-* `ultimateteams.team.enemy.remove`
-* `ultimateteams.team.ally.add`
-* `ultimateteams.team.ally.remove`
-* `ultimateteams.team.leave`
-* `ultimateteams.team.kick`
-* `ultimateteams.team.list`
-* `ultimateteams.team.transfer`
-* `ultimateteams.team.prefix`
-* `ultimateteams.team.info`
-* `ultimateteams.team.promote`
-* `ultimateteams.team.demote`
-* `ultimateteams.team.echest`
-* `ultimateteams.team.permissions.add`
-* `ultimateteams.team.permissions.remove`
-* `ultimateteams.allychat`
-* `ultimateteams.teamchat`
-* `ultimateteams.team.echest`
-* `ultimateteams.team.deposit`
-* `ultimateteams.team.withdraw`
-* `ultimateteams.team.invites.enable`
-* `ultimateteams.team.invites.disable`
-* `ultimateteams.team.fee.see`
-* `ultimateteams.team.fee.set`
-* `ultimateteams.team.fee.disable`
+| Command | Description |
+| --- | --- |
+| `/teamadmin about` | Display plugin and environment information |
+| `/teamadmin reload` | Reload configuration and message files |
+| `/teamadmin team disband <team>` | Disband any team |
+| `/teamadmin team join <player> <team>` | Force a player to join a team |
+| `/teamadmin team transfer <team> <player>` | Transfer ownership administratively |
+| `/teamadmin echest add <team> <rows\|chest\|doublechest>` | Add shared storage |
+| `/teamadmin echest remove <team> <chest>` | Remove an entire shared chest |
+| `/teamadmin echest removechest <team> <chest>` | Remove an entire shared chest (explicit alias) |
+| `/teamadmin echest removerow <team> <chest> <rows>` | Remove rows from shared storage |
+| `/teamadmin echest list <team>` | List a team's shared chests |
+| `/teamadmin echest see <team> <chest>` | Inspect a shared chest |
+| `/teamadmin echest backups <team> <chest>` | List available backups |
+| `/teamadmin echest rollback <team> <chest> <backup>` | Restore a backup safely |
+| `/teamadmin echest forcerollback <team> <chest> <backup>` | Restore a backup without the normal safety check |
+| `/teamadmin echest backupall <team>` | Back up all chests for a team |
+| `/teamadmin migrate` | Access legacy migration tools |
+| `/teamadmin echest migrate` | Access ender-chest migration tools |
 
-Admin permissions:
-* `ultimateteams.admin.about`
-* `ultimateteams.admin.reload`
-* `ultimateteams.admin.migrate`
-* `ultimateteams.admin.team.disband`
-* `ultimateteams.admin.team.join`
-* `ultimateteams.bypass.pvp`
-* `ultimateteams.bypass.homecooldown`
-* `ultimateteams.bypass.chatcooldown`
-* `ultimateteams.bypass.warpcooldown`
-* `ultimateteams.chat.spy`
-* `ultimateteams.admin.echest.add`
-* `ultimateteams.admin.echest.remove`
-* `ultimateteams.admin.echest.list`
-* `ultimateteams.admin.echest.see`
-* `ultimateteams.admin.echest.rollback`
-* `ultimateteams.admin.echest.backup`
-* `ultimateteams.admin.echest.remove`
+## Permissions
 
-<br>&nbsp;<br>
+`ultimateteams.player` is granted by default and includes the normal player permission set. Administrative permissions default to server operators.
 
-<img     src="https://cdn.modrinth.com/data/cached_images/33a45de13c09e4853203944c4105cfb3105a50d9.png"  alt="Image Description" width="250">
-<br>&nbsp;<br>
+<details>
+<summary><strong>Player permission nodes</strong></summary>
 
-The available placeholders are:
-* `%ultimateteams_teamName%`
-* `%ultimateteams_teamPrefix%`
-* `%ultimateteams_friendlyFire%`
-* `%ultimateteams_teamHomeSet%`
-* `%ultimateteams_teamMembersSize%`
-* `%ultimateteams_teamAllySize%`
-* `%ultimateteams_teamEnemySize%`
-* `%ultimateteams_isInTeam%`
+- `ultimateteams.player`
+- `ultimateteams.team.gui`
+- `ultimateteams.team.create`
+- `ultimateteams.team.create.usecolors`
+- `ultimateteams.team.rename`
+- `ultimateteams.team.warp`
+- `ultimateteams.team.setwarp`
+- `ultimateteams.team.delwarp`
+- `ultimateteams.team.disband`
+- `ultimateteams.team.invite.send`
+- `ultimateteams.team.invite.accept`
+- `ultimateteams.team.invite.deny`
+- `ultimateteams.team.sethome`
+- `ultimateteams.team.delhome`
+- `ultimateteams.team.home`
+- `ultimateteams.team.pvp`
+- `ultimateteams.team.enemy.add`
+- `ultimateteams.team.enemy.remove`
+- `ultimateteams.team.ally.add`
+- `ultimateteams.team.ally.remove`
+- `ultimateteams.team.leave`
+- `ultimateteams.team.kick`
+- `ultimateteams.team.list`
+- `ultimateteams.team.transfer`
+- `ultimateteams.team.prefix`
+- `ultimateteams.team.tag.usecolors`
+- `ultimateteams.team.info`
+- `ultimateteams.team.promote`
+- `ultimateteams.team.demote`
+- `ultimateteams.team.echest`
+- `ultimateteams.team.permissions.add`
+- `ultimateteams.team.permissions.remove`
+- `ultimateteams.team.deposit`
+- `ultimateteams.team.withdraw`
+- `ultimateteams.team.fee.see`
+- `ultimateteams.team.fee.set`
+- `ultimateteams.team.fee.disable`
+- `ultimateteams.team.motd.set`
+- `ultimateteams.team.motd.disable`
+- `ultimateteams.team.motd.usecolors`
+- `ultimateteams.max_members.<amount>`
+- `ultimateteams.max_warps.<amount>`
+- `ultimateteams.teamchat`
+- `ultimateteams.allychat`
+- `ultimateteams.invites.enable`
+- `ultimateteams.invites.disable`
 
-To be able to use the placeholders, the latest release of [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) MUST be installed!
+</details>
 
-## Please report any issue on GitHub.
+<details>
+<summary><strong>Administrative and bypass permission nodes</strong></summary>
 
-###### This plugin was originally based on ClansLite by Loving11ish
+- `ultimateteams.admin.about`
+- `ultimateteams.admin.reload`
+- `ultimateteams.admin.migrate`
+- `ultimateteams.admin.team.disband`
+- `ultimateteams.admin.team.join`
+- `ultimateteams.admin.team.transfer`
+- `ultimateteams.admin.echest.add`
+- `ultimateteams.admin.echest.remove`
+- `ultimateteams.admin.echest.list`
+- `ultimateteams.admin.echest.see`
+- `ultimateteams.admin.echest.backup`
+- `ultimateteams.admin.echest.rollback`
+- `ultimateteams.admin.echest.migrate`
+- `ultimateteams.bypass.pvp`
+- `ultimateteams.bypass.homecooldown`
+- `ultimateteams.bypass.chatcooldown`
+- `ultimateteams.bypass.warpcooldown`
+- `ultimateteams.chat.spy`
 
-## Thank you for using my plugin!
+</details>
+
+## PlaceholderAPI
+
+Install [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) to enable the bundled expansion. Placeholder names are case-insensitive.
+
+| Placeholder | Value |
+| --- | --- |
+| `%ultimateteams_team_name%` | Team name |
+| `%ultimateteams_team_name_raw%` | Team name without color formatting |
+| `%ultimateteams_team_prefix%` | Formatted team prefix |
+| `%ultimateteams_team_owner%` | Owner name |
+| `%ultimateteams_team_role%` | Player's role in the team |
+| `%ultimateteams_team_online_members_count%` | Online member count |
+| `%ultimateteams_team_members_count%` | Total member count |
+| `%ultimateteams_team_max_members%` | Player's effective team-size limit |
+| `%ultimateteams_team_allies_count%` | Ally count |
+| `%ultimateteams_team_enemies_count%` | Enemy count |
+| `%ultimateteams_team_balance%` | Team bank balance |
+| `%ultimateteams_team_balance_<team>%` | Balance of a named team |
+| `%ultimateteams_team_fee%` | Current join fee |
+| `%ultimateteams_team_fee_status%` | Whether a join fee is enabled |
+| `%ultimateteams_team_motd%` | Team MOTD |
+| `%ultimateteams_team_pvp%` | Friendly-fire state |
+| `%ultimateteams_team_home_set%` | Whether a team home exists |
+| `%ultimateteams_team_home_world%` | Team home world |
+| `%ultimateteams_team_home_x%` | Team home X coordinate |
+| `%ultimateteams_team_home_y%` | Team home Y coordinate |
+| `%ultimateteams_team_home_z%` | Team home Z coordinate |
+| `%ultimateteams_team_kills_total%` | Combined player kills |
+| `%ultimateteams_team_deaths_total%` | Combined deaths |
+| `%ultimateteams_is_in_team%` | Whether the player belongs to a team |
+| `%ultimateteams_is_in_team_<player>%` | Whether a named cached player belongs to a team |
+| `%ultimateteams_player_invites_status%` | Whether the player accepts invitations |
+| `%ultimateteams_player_team_chat_talking%` | Whether team-chat mode is active |
+| `%ultimateteams_player_ally_chat_talking%` | Whether ally-chat mode is active |
+
+Legacy placeholder spellings such as `%ultimateteams_teamName%` remain supported.
+
+## Building from source
+
+Requirements: Git and JDK 25. The Gradle wrapper downloads the required Gradle version automatically.
+
+```bash
+git clone https://github.com/LeoGoettlinger/UltimateTeams-2.git
+cd UltimateTeams-2
+./gradlew clean build
+```
+
+The deployable shaded plugin is written to:
+
+```text
+build/libs/UltimateTeams-<version>.jar
+```
+
+Every push and pull request also runs the GitHub Actions build. Successful runs retain the plugin JAR as a downloadable workflow artifact for 30 days.
+
+## Support and contributing
+
+- Read the [documentation](https://ultimateteams.gitbook.io/ultimateteams-docs).
+- Ask for help on [Discord](https://discord.gg/qASBT4YcZE).
+- Report reproducible bugs through the [issue tracker](https://github.com/LeoGoettlinger/UltimateTeams-2/issues).
+- Include the UltimateTeams version, exact server version, platform, relevant logs, and reproduction steps in bug reports.
+- Contributions are welcome through focused pull requests. Run `./gradlew clean build` before submitting changes.
+
+Please do not report support requests in reviews. Never post database passwords, Redis credentials, or other secrets publicly.
+
+## Related project
+
+Need a reporting and moderation plugin? See [UltimateReports](https://modrinth.com/plugin/ultimate-reports).
+
+## Credits and license
+
+UltimateTeams was originally based on **ClansLite** by Loving11ish and has since grown into an independent project with cross-server and modern server-platform support.
+
+Licensed under the [GNU General Public License v3.0](LICENSE). See the license file for details.
+
+<p align="center"><strong>Thank you for using UltimateTeams!</strong></p>
