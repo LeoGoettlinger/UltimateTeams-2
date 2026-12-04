@@ -1,0 +1,50 @@
+name: Publish release assets
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build and attach plugin jar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build plugin
+        run: ./gradlew clean build --no-daemon
+
+      - name: Collect and checksum plugin jar
+        shell: bash
+        run: |
+          mkdir -p release
+          find build/libs -maxdepth 1 -type f -name 'UltimateTeams-*.jar' \
+            ! -name '*-api.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
+            -exec cp '{}' release/ \;
+          test "$(find release -maxdepth 1 -type f -name '*.jar' | wc -l)" -eq 1
+          (cd release && sha256sum *.jar > SHA256SUMS.txt)
+
+      - name: Attach assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" release/*.jar release/SHA256SUMS.txt --clobber
